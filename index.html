@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090f1c"><title>MH Police | Quiz Command</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="authGate" class="auth-gate">
+    <div class="auth-card">
+      <div class="auth-brand"><span class="brand-mark">✦</span><div>MH <b>POLICE</b><small>QUIZ COMMAND</small></div></div>
+      <div class="eyebrow">महाराष्ट्र पोलीस • सदस्य प्रवेश</div>
+      <h1 id="authTitle">स्वागत आहे!</h1>
+      <p class="auth-subtitle" id="authSubtitle">तुमच्या मोबाईल नंबरने लॉगिन करा किंवा नवीन खाते तयार करा.</p>
+      <div class="auth-tabs"><button type="button" class="auth-tab active" id="loginTab">लॉगिन</button><button type="button" class="auth-tab" id="registerTab">नवीन नोंदणी</button></div>
+      <form id="loginForm" class="auth-form">
+        <label>मोबाईल नंबर<input id="loginMobile" type="tel" inputmode="numeric" autocomplete="username" maxlength="10" placeholder="१० अंकी मोबाईल नंबर" required></label>
+        <label>पासवर्ड<input id="loginPassword" type="password" autocomplete="current-password" placeholder="तुमचा पासवर्ड" required></label>
+        <button class="primary auth-submit" type="submit">लॉगिन करा <span>→</span></button>
+      </form>
+      <form id="registerForm" class="auth-form" hidden>
+        <label>पूर्ण नाव<input id="regName" type="text" autocomplete="name" placeholder="तुमचे पूर्ण नाव" required minlength="2"></label>
+        <label>मोबाईल नंबर<input id="regMobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="१० अंकी मोबाईल नंबर" required></label>
+        <label>पासवर्ड तयार करा<input id="regPassword" type="password" autocomplete="new-password" placeholder="किमान ६ अक्षरे" required minlength="6"></label>
+        <label>राज्य<select id="regState" required><option value="महाराष्ट्र">महाराष्ट्र</option></select></label>
+        <label>जिल्हा निवडा<select id="regDistrict" required><option value="">जिल्हा निवडा</option></select></label>
+        <button class="primary auth-submit" type="submit">नोंदणी पूर्ण करा <span>→</span></button>
+      </form>
+      <div id="authMessage" class="auth-message" role="status"></div>
+      <p class="auth-security">नोंदणीसाठी १० अंकी भारतीय मोबाईल नंबर आवश्यक आहे.</p>
+    </div>
+  </section>
+  <div id="appShell" hidden>
+  <div class="ambient a1"></div><div class="ambient a2"></div>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">✦</span><span>MH <b>POLICE</b><small>QUIZ COMMAND</small></span></a>
+    <nav><button class="nav-btn active" data-view="home">मुख्यपृष्ठ</button><button class="nav-btn" data-view="ranks">रँक प्रणाली</button><button class="nav-btn" data-view="leaderboard">लीडरबोर्ड</button><button class="nav-btn" data-view="manage" id="manageNav" hidden>प्रश्न व्यवस्थापन</button></nav>
+    <div class="top-token"><span>◆</span><b id="topTokens">0</b><small>TOKENS</small><button id="logoutBtn" class="logout-btn" type="button">बाहेर पडा</button></div>
+  </header>
+  <main class="wrap">
+    <section id="home" class="view active">
+      <div class="hero-grid">
+        <div class="hero-copy"><div class="eyebrow"><i></i> महाराष्ट्र पोलीस भरती • ज्ञान परीक्षा</div><h1>तयारीला द्या<br><em>खाकीची धार.</em></h1><p>प्रत्येक योग्य उत्तर तुम्हाला पुढच्या पदाच्या जवळ घेऊन जाईल. ज्ञान मिळवा, टोकन्स कमवा आणि सर्वोच्च पद गाठा.</p><div class="hero-actions"><button class="primary" id="startQuiz">परीक्षा सुरू करा <span>→</span></button><button class="secondary" data-goto="ranks">सर्व रँक पहा</button></div><div class="hero-note"><span>⚡</span> प्रत्येक क्विझमध्ये १० प्रश्न • योग्य +५ • चुकीचे −२</div></div>
+        <div class="hero-visual"><div class="orbit orbit1"></div><div class="orbit orbit2"></div><div class="shield"><div class="shield-inner"><span class="star">✦</span><strong>MH</strong><small>POLICE</small><div class="shield-line"></div><span class="shield-sub">ज्ञान • शिस्त • सेवा</span></div></div><div class="float-card fc-top"><span>◆</span><div><b id="heroTokens">0</b><small>एकूण टोकन्स</small></div></div><div class="float-card fc-bottom"><span>♛</span><div><b id="heroRank">भरती करा</b><small>सध्याचा रँक</small></div></div></div>
+      </div>
+      <div class="stats-grid"><article class="stat-card"><span class="stat-icon">▤</span><div><small>प्रश्नसंच</small><b id="questionCount">100</b><label>उपलब्ध प्रश्न</label></div></article><article class="stat-card"><span class="stat-icon">✓</span><div><small>मास्टर केलेले</small><b id="masteredCount">0</b><label>पुन्हा विचारले जाणार नाहीत</label></div></article><article class="stat-card"><span class="stat-icon">↻</span><div><small>पुन्हा सराव</small><b id="retryCount">0</b><label>चुकलेले प्रश्न</label></div></article><article class="stat-card"><span class="stat-icon">♛</span><div><small>सध्याचे पद</small><b class="rank-stat" id="rankStat">भरती करा</b><label id="nextRankLabel">पुढील पद: पोलीस शिपाई</label></div></article></div>
+      <div class="section-heading"><div><div class="eyebrow">YOUR JOURNEY</div><h2>पोलीस अधिकारी प्रवास</h2></div><button class="text-btn" data-goto="ranks">रँक तपशील <span>→</span></button></div>
+      <div class="progress-panel"><div class="progress-top"><div><small>पुढील पदासाठी प्रगती</small><b id="progressText">0 / 1,000</b></div><span id="progressPercent">0%</span></div><div class="progress-track"><div id="rankProgress" class="progress-fill"></div></div><div class="progress-bottom"><span id="currentRankName">भरती करा</span><span id="nextRankName">पोलीस शिपाई</span></div></div>
+      <div class="bottom-grid"><div class="panel"><div class="panel-head"><div><small>RECENT ACTIVITY</small><h3>अलीकडील परीक्षा</h3></div><span class="panel-symbol">◷</span></div><div id="recentActivity" class="empty-state">अजून कोणतीही परीक्षा दिलेली नाही. पहिली परीक्षा सुरू करा!</div></div><div class="panel quote-panel"><span class="quote-mark">“</span><h3>ध्येय मोठे ठेवा.<br>प्रत्येक प्रश्न महत्त्वाचा आहे.</h3><p>आजचा अभ्यास, उद्याची वर्दी.</p><div class="quote-line"></div><small>MH POLICE • YOUR MISSION</small></div></div>
+    </section>
+    <section id="quiz" class="view">
+      <div class="quiz-head"><button class="back-btn" id="quitQuiz">← मुख्यपृष्ठ</button><div class="quiz-tag">ज्ञान परीक्षा <span>•</span> १० प्रश्न</div><div class="quiz-live">● LIVE TEST</div></div>
+      <div class="quiz-layout"><div class="quiz-main panel"><div class="question-meta"><span id="questionNumber">प्रश्न ०१ / १०</span><span id="questionCategory">सामान्य ज्ञान</span></div><div class="q-progress"><div id="quizProgress"></div></div><h2 id="questionText">प्रश्न लोड होत आहे...</h2><div id="answerOptions" class="options"></div><div id="answerFeedback" class="feedback"></div><div class="quiz-footer"><span id="answeredCount">० / १० पूर्ण</span><button class="primary" id="nextQuestion" disabled>पुढील प्रश्न <span>→</span></button></div></div><aside class="quiz-side"><div class="panel score-panel"><small>तुमचे टोकन्स</small><b id="quizTokens">0</b><span>◆ TOTAL TOKENS</span></div><div class="panel rules-panel"><h3>परीक्षेचे नियम</h3><p><b class="green">+५</b> योग्य उत्तर</p><p><b class="red">−२</b> चुकीचे उत्तर</p><p><b>१०</b> प्रश्न प्रति क्विझ</p><p>योग्य उत्तर दिलेला प्रश्न पुन्हा विचारला जाणार नाही.</p></div><div class="panel rank-mini"><small>सध्याचे पद</small><b id="quizRank">भरती करा</b><div class="mini-track"><div id="miniProgress"></div></div></div></aside></div>
+    </section>
+    <section id="result" class="view"><div class="result-wrap panel"><div class="result-medal">✦</div><div class="eyebrow">MISSION REPORT</div><h1 id="resultTitle">परीक्षा पूर्ण!</h1><p id="resultSubtitle">तुमची कामगिरी खाली पहा.</p><div class="result-stats"><div><small>या परीक्षेतील गुण</small><b id="resultScore">0</b></div><div><small>योग्य उत्तरे</small><b id="resultCorrect">0/10</b></div><div><small>एकूण टोकन्स</small><b id="resultTotal">0</b></div></div><div class="result-rank"><span>तुमचा सध्याचा रँक</span><b id="resultRank">भरती करा</b><small id="rankCongrats">प्रवास सुरूच ठेवा!</small></div><div class="result-actions"><button class="primary" id="playAgain">पुन्हा परीक्षा द्या →</button><button class="secondary" data-goto="home">मुख्यपृष्ठ</button></div></div></section>
+    <section id="ranks" class="view"><div class="page-heading"><div class="eyebrow">CAREER PROGRESSION</div><h1>पोलीस रँक प्रणाली</h1><p>प्रत्येक पदासाठी मोठे लक्ष्य. पुढील रँक मिळवण्यासाठी आवश्यक टोकन्स कमवा.</p></div><div class="rank-summary panel"><div><small>तुमचा सध्याचा रँक</small><b id="rankPageCurrent">भरती करा</b></div><div><small>एकूण टोकन्स</small><b id="rankPageTokens">0 ◆</b></div><div><small>पुढील पद</small><b id="rankPageNext">पोलीस शिपाई</b></div></div><div id="rankList" class="rank-list"></div></section>
+    <section id="leaderboard" class="view"><div class="page-heading"><div class="eyebrow">TOP PERFORMERS</div><h1>लीडरबोर्ड</h1><p>या ब्राउझरमध्ये नोंदवलेल्या खेळाडूंची टोकन्सनुसार क्रमवारी.</p></div><div class="panel leaderboard-panel"><div class="leaderboard-head"><div><small>HALL OF FAME</small><h2>सर्वोत्तम खेळाडू</h2></div><span class="trophy">♛</span></div><div class="table-scroll"><table><thead><tr><th>क्रमांक</th><th>खेळाडू</th><th>रँक</th><th>टोकन्स</th><th>परीक्षा</th></tr></thead><tbody id="leaderboardBody"></tbody></table></div><p class="local-note">टीप: सध्या लीडरबोर्ड या डिव्हाइस/ब्राउझरपुरता आहे. सर्व वापरकर्त्यांचा ऑनलाइन लीडरबोर्ड करण्यासाठी सर्व्हर व डेटाबेस जोडणे आवश्यक आहे.</p></div></section>
+    <section id="manage" class="view" hidden><div class="page-heading"><div class="eyebrow">QUESTION DATABASE</div><h1>प्रश्न व्यवस्थापन</h1><p>तुमच्या JSON फाइल्स जोडा. प्रत्येक फाइलमधील प्रश्न क्विझमध्ये वापरले जातील.</p></div><div class="manage-grid"><div class="panel upload-panel"><div class="upload-icon">⇧</div><h2>JSON प्रश्नसंच जोडा</h2><p>JSON फाइल निवडा किंवा येथे ड्रॅग करा. एकापेक्षा जास्त फाइल्स जोडू शकता.</p><label class="file-drop" id="dropZone"><input type="file" id="jsonFiles" accept=".json,application/json" multiple><span>＋</span><b>फाइल निवडण्यासाठी क्लिक करा</b><small>फक्त .json फाइल • अनेक फाइल्स समर्थित</small></label><div id="uploadMessage" class="upload-message"></div><button id="clearImported" class="secondary danger-btn">इम्पोर्ट केलेल्या फाइल्स काढा</button></div><div class="panel bank-panel"><div class="panel-head"><div><small>ACTIVE DATABASE</small><h3>लोड केलेले प्रश्नसंच</h3></div><span class="bank-count" id="bankCount">1</span></div><div id="bankList" class="bank-list"></div><div class="bank-total"><span>एकूण उपलब्ध प्रश्न</span><b id="bankTotal">100</b></div></div></div><div class="panel data-note"><b>JSON फाइलचा फॉरमॅट</b><pre>[{
+  "id": 1,
+  "question": "प्रश्न येथे",
+  "options": ["पर्याय १", "पर्याय २", "पर्याय ३", "पर्याय ४"],
+  "answer": "पर्याय २"
+}]</pre><small>प्रत्येक प्रश्नात question, options (किमान २) आणि answer ही फील्ड आवश्यक आहेत. answer हा options मधील मजकुराशी जुळला पाहिजे.</small></div></section>
+    <footer><span>© 2026 MH POLICE QUIZ COMMAND</span><b>Created by Akshay Balasaheb Shelke</b><span>KNOWLEDGE IS YOUR POWER ◆</span></footer>
+  </main>
+  </div>
+  <script src="app.js"></script>
+</body></html>
